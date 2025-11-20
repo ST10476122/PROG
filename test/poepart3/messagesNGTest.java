@@ -20,9 +20,9 @@ public class messagesNGTest {
     @Test
     public void testCheckuserName() {
         System.out.println("checkuserName");
-        String userName = "";
+        String userName = "kyl_1";
         messages instance = new messages();
-        boolean expResult = false;
+        boolean expResult = true;
         boolean result = instance.checkuserName(userName);
         assertEquals(result, expResult);
     }
@@ -30,9 +30,9 @@ public class messagesNGTest {
     @Test
     public void testCheckpasswordComplexity() {
         System.out.println("checkpasswordComplexity");
-        String Password = "";
+        String Password = "Ch&&sec@ke99!";
         messages instance = new messages();
-        boolean expResult = false;
+        boolean expResult = true;
         boolean result = instance.checkpasswordComplexity(Password);
         assertEquals(result, expResult);
     }
@@ -42,7 +42,7 @@ public class messagesNGTest {
         System.out.println("checkcellPhoneNumber");
         String number = "+27739862649";
         messages instance = new messages();
-        boolean expResult = false;
+        boolean expResult = true;
         boolean result = instance.checkcellPhoneNumber(number);
         assertEquals(result, expResult);
     }

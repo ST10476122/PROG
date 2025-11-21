@@ -438,7 +438,6 @@ public class messages {
         if (uniqueID.isEmpty()){
             JOptionPane.showMessageDialog(null, "Unique ID was not found");
         }
-        
         int id = uniqueID.indexOf(uniqueId);
         
         if(id == -1){
@@ -481,17 +480,12 @@ public class messages {
                    count++;
         }
     }   
-    // --- 3. SEARCH STORED MESSAGES (storeMessage) ---
     results.append("\n=== STORED MESSAGES SEARCH ===\n");
-    // Iterate through the stored message list
     for (int i = 0; i < storeMessage.size(); i++) {
-        // The stored message is one detailed string (ID | Recipient | Content)
         String storedDetails = storeMessage.get(i);
-        // Check for match: search the whole bundled string
         if (storedDetails.toLowerCase().contains(search.toLowerCase())) {
             results.append("------------------------------\n");
             results.append(String.format("TYPE: STORED \n"));
-            // Display the full bundled string saved in Case 1 of sendmessage()
             results.append(String.format("Details: \n", storedDetails));
             count++;
     }
@@ -638,30 +632,19 @@ public class messages {
     }
     
     public String deletedMessages() {
-    // 1. Check if the deleted messages array is empty
     if (disregardMessage.isEmpty()) {
         JOptionPane.showMessageDialog(null, "No messages have been deleted/disregarded.", "Deletion", JOptionPane.INFORMATION_MESSAGE);
         return "Empty";
     }
-
-    // Initialize StringBuilder to construct the display message
     StringBuilder display = new StringBuilder();
     display.append("\n=== DELETED MESSAGE LOG (CONTENT ONLY) ===\n");
-    display.append(String.format("Sender: %s\n", this.username)); // Display sender for context
-
-    // 2. Loop through all deleted messages
+    display.append(String.format("Sender: %s\n", this.username)); 
     for (int i = 0; i < disregardMessage.size(); i++) {
-        
-        // The disregardMessage array only stores the content string
         String deletedContent = disregardMessage.get(i);
-        
-        // Append formatted message content
         display.append("\n------------------------------\n");
         display.append(String.format("Deleted Message #%d:\n", i + 1));
         display.append(String.format("Content: %s\n", deletedContent));
     }
-
-    // 3. Display the final result using JOptionPane
     JOptionPane.showMessageDialog(
         null, 
         display.toString(), 

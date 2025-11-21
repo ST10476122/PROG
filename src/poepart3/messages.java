@@ -745,29 +745,25 @@ public class messages {
     return "Done";
     }
     public String showallsentMessages (){
-        if(sendMessage.isEmpty()){
-        JOptionPane.showMessageDialog(null,"No messages have been sent.","Empty Message List",JOptionPane.INFORMATION_MESSAGE);
+       if(sendMessage.isEmpty()){
+        JOptionPane.showMessageDialog(null,"No messages have been sent.","Empty",JOptionPane.INFORMATION_MESSAGE);
         return "Fail";
     }
     StringBuilder display=new StringBuilder();
-    display.append("=========== ALL SENT MESSAGES ===========\n\n");
+    display.append("=== ALL SENT MESSAGES ===\n");
     for(int i=0;i<sendMessage.size();i++){
         String messageId=(uniqueID.size()>i)?uniqueID.get(i):"[N/A]";
         String messageHash=(hashID.size()>i)?hashID.get(i):"[N/A]";
         String recipient=(recipientPhone.size()>i)?recipientPhone.get(i):"[N/A]";
         String content=sendMessage.get(i);
-        display.append(String.format("Message #%d\n",i+1));
-        display.append("-----------------------------------------\n");
+        display.append("\n------------------------------\n");
         display.append(String.format("Sender: %s\n",this.username));
         display.append(String.format("Message ID: %s\n",messageId));
         display.append(String.format("Message Hash: %s\n",messageHash));
         display.append(String.format("Recipient Number: %s\n",recipient));
-        display.append(String.format("Content: %s\n\n",content));
+        display.append(String.format("Content: %s\n",content));
     }
-    JTextArea textArea=new JTextArea(display.toString(),25,50);
-    textArea.setEditable(false);
-    JScrollPane scrollPane=new JScrollPane(textArea);
-    JOptionPane.showMessageDialog(null,scrollPane,"All Sent Messages",JOptionPane.INFORMATION_MESSAGE);
+    JOptionPane.showMessageDialog(null,display.toString(),"Sent Messages",JOptionPane.INFORMATION_MESSAGE);
     int nextAction=JOptionPane.showOptionDialog(null,"What would you like to do next?","Next Action",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,new String[]{"Return to Main","Exit"},"Return to Main");
     if(nextAction==1){
         System.exit(0);

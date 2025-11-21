@@ -688,57 +688,50 @@ public class messages {
 } 
     public String longestMessage() {
 
-    if (sendMessage.isEmpty()) {
-        JOptionPane.showMessageDialog(null, "No messages have been sent yet.", "No Message available", JOptionPane.WARNING_MESSAGE);
-        return "No Messages";
-    }
-    int longestIndex = 0;
-    int longestLength = sendMessage.get(0).length();
-
-    for (int i = 1; i < sendMessage.size(); i++) {
-        if (sendMessage.get(i).length() > longestLength) {
-            longestLength = sendMessage.get(i).length();
-            longestIndex = i;
+    boolean hasMessage=!sendMessage.isEmpty();
+    StringBuilder display=new StringBuilder();
+    if(!hasMessage){
+        display.append("No messages have been sent yet.\n");
+    }else{
+        int longestIndex=0;
+        int longestLength=sendMessage.get(0).length();
+        for(int i=1;i<sendMessage.size();i++){
+            if(sendMessage.get(i).length()>longestLength){
+                longestLength=sendMessage.get(i).length();
+                longestIndex=i;
+            }
         }
+        String messageId=uniqueID.get(longestIndex);
+        String content=sendMessage.get(longestIndex);
+        String number=recipientPhone.get(longestIndex);
+        String hash=hashID.get(longestIndex);
+        display.append("=== Longest Message ===\n")
+               .append("------------------------------\n")
+               .append("Recipient: ").append(number).append("\n")
+               .append("Message ID: ").append(messageId).append("\n")
+               .append("Hash ID: ").append(hash).append("\n")
+               .append("Length: ").append(content.length()).append(" characters\n")
+               .append("Content:\n").append(content).append("\n")
+               .append("------------------------------\n");
     }
-
-    String messageId = uniqueID.get(longestIndex);
-    String content = sendMessage.get(longestIndex);
-    String number = recipientPhone.get(longestIndex);
-    String hash = hashID.get(longestIndex);
-
-    StringBuilder display = new StringBuilder();
-    display.append("=== Longest Message ===\n")
-           .append("------------------------------\n")
-           .append("Recipient: " + number + "\n")
-           .append("Message ID: " + messageId + "\n")
-           .append("Hash ID: " + hash + "\n")
-           .append("Length: " + content.length() + " characters\n")
-           .append("Content:\n" + content + "\n")
-           .append("------------------------------\n");
-
-    JOptionPane.showMessageDialog(null, display.toString(), "Longest Message", JOptionPane.INFORMATION_MESSAGE);
-    int nextAction = JOptionPane.showOptionDialog(
+    JOptionPane.showMessageDialog(null,display.toString(),"Longest Message",JOptionPane.INFORMATION_MESSAGE);
+    int nextAction=JOptionPane.showOptionDialog(
         null,
         "What would you like to do next?",
         "Next Action",
         JOptionPane.DEFAULT_OPTION,
         JOptionPane.QUESTION_MESSAGE,
         null,
-        new String[]{"Return to Main", "Exit"},
-        "Send Another Message"
+        new String[]{"Return to Main","Exit"},
+        "Return to Main"
     );
-
-    if (nextAction == 1) {
+    if(nextAction==1){
         System.exit(0);
+        return "Exit";
     }
-
-    if (nextAction == 0) {
-        return message(); // Go back to main menu
+    return message();
     }
-
-    return "Done";
-    }
+    
     public String showallsentMessages (){
        if(sendMessage.isEmpty()){
         JOptionPane.showMessageDialog(null,"No messages have been sent.", "Incorrect" ,JOptionPane.INFORMATION_MESSAGE);

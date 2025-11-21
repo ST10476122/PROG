@@ -733,32 +733,39 @@ public class messages {
     }
     
     public String showallsentMessages (){
-       if(sendMessage.isEmpty()){
-        JOptionPane.showMessageDialog(null,"No messages have been sent.", "Incorrect" ,JOptionPane.INFORMATION_MESSAGE);
-        return "Fail";
+       StringBuilder show =new StringBuilder();
+    if(sendMessage.isEmpty()){
+        show.append("No messages have been sent.\n");
+    }else{
+        show.append("=== ALL SENT MESSAGES ===\n");
+        for(int i=0;i<sendMessage.size();i++){
+            String messageId=(uniqueID.size()>i)?uniqueID.get(i):"[N/A]";
+            String messageHash=(hashID.size()>i)?hashID.get(i):"[N/A]";
+            String recipient=(recipientPhone.size()>i)?recipientPhone.get(i):"[N/A]";
+            String content=sendMessage.get(i);
+            show.append("\n------------------------------\n")
+                   .append("Sender: ").append(this.username).append("\n")
+                   .append("Message ID: ").append(messageId).append("\n")
+                   .append("Message Hash: ").append(messageHash).append("\n")
+                   .append("Recipient Number: ").append(recipient).append("\n")
+                   .append("Content: ").append(content).append("\n");
+        }
     }
-    StringBuilder display=new StringBuilder();
-    display.append("=== ALL SENT MESSAGES ===\n");
-    for(int i=0;i<sendMessage.size();i++){
-        String messageId=(uniqueID.size()>i)?uniqueID.get(i):"[N/A]";
-        String messageHash=(hashID.size()>i)?hashID.get(i):"[N/A]";
-        String recipient=(recipientPhone.size()>i)?recipientPhone.get(i):"[N/A]";
-        String content=sendMessage.get(i);
-        display.append("\n------------------------------\n");
-        display.append(String.format("Sender: %s\n",this.username));
-        display.append(String.format("Message ID: %s\n",messageId));
-        display.append(String.format("Message Hash: %s\n",messageHash));
-        display.append(String.format("Recipient Number: %s\n",recipient));
-        display.append(String.format("Content: %s\n",content));
-    }
-    JOptionPane.showMessageDialog(null,display.toString(),"Sent Messages",JOptionPane.INFORMATION_MESSAGE);
-    int nextAction=JOptionPane.showOptionDialog(null,"What would you like to do next?", "Choose what to do next",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,new String[]{"Return to Main","Exit"},"Return to Main");
+    JOptionPane.showMessageDialog(null,show.toString(),"Sent Messages",JOptionPane.INFORMATION_MESSAGE);
+    int nextAction=JOptionPane.showOptionDialog(
+        null,
+        "What would you like to do next?",
+        "Choose what to do next",
+        JOptionPane.DEFAULT_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        new String[]{"Return to Main","Exit"},
+        "Return to Main"
+    );
     if(nextAction==1){
         System.exit(0);
         return "Exit";
     }
     return message();
- 
-        
     }
 }

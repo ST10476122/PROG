@@ -640,7 +640,7 @@ public class messages {
     public String deletedMessages() {
     // 1. Check if the deleted messages array is empty
     if (disregardMessage.isEmpty()) {
-        JOptionPane.showMessageDialog(null, "No messages have been deleted/disregarded.", "Empty Log", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(null, "No messages have been deleted/disregarded.", "Deletion", JOptionPane.INFORMATION_MESSAGE);
         return "Empty";
     }
 
@@ -676,7 +676,7 @@ public class messages {
         JOptionPane.DEFAULT_OPTION,
         JOptionPane.QUESTION_MESSAGE,
         null,
-        new String[]{"Search Again","Return to Main", "Exit"},
+        new String[]{"Search Again", "Return to Main" , "Exit"},
         "Send Another Message"
         );
         
@@ -694,7 +694,7 @@ public class messages {
     public String longestMessage() {
 
     if (sendMessage.isEmpty()) {
-        JOptionPane.showMessageDialog(null, "No messages have been sent yet.", "No Messages", JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(null, "No messages have been sent yet.", "No Message available", JOptionPane.WARNING_MESSAGE);
         return "No Messages";
     }
     int longestIndex = 0;
@@ -746,7 +746,7 @@ public class messages {
     }
     public String showallsentMessages (){
        if(sendMessage.isEmpty()){
-        JOptionPane.showMessageDialog(null,"No messages have been sent.","Empty",JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(null,"No messages have been sent.", "Incorrect" ,JOptionPane.INFORMATION_MESSAGE);
         return "Fail";
     }
     StringBuilder display=new StringBuilder();
@@ -764,7 +764,7 @@ public class messages {
         display.append(String.format("Content: %s\n",content));
     }
     JOptionPane.showMessageDialog(null,display.toString(),"Sent Messages",JOptionPane.INFORMATION_MESSAGE);
-    int nextAction=JOptionPane.showOptionDialog(null,"What would you like to do next?","Next Action",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,new String[]{"Return to Main","Exit"},"Return to Main");
+    int nextAction=JOptionPane.showOptionDialog(null,"What would you like to do next?", "Choose what to do next",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,new String[]{"Return to Main","Exit"},"Return to Main");
     if(nextAction==1){
         System.exit(0);
         return "Exit";

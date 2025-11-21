@@ -357,38 +357,30 @@ public class messages {
     
     public String recentlysentMessages(){
     if (sendMessage.isEmpty()) {
-        JOptionPane.showMessageDialog(
-            null,
-            "No messages have been sent recently.",
-            "Empty",
-            JOptionPane.INFORMATION_MESSAGE
-        );
+        JOptionPane.showMessageDialog(null, "No messages have been sent recently.", "Empty", JOptionPane.INFORMATION_MESSAGE);
         return "Fail";
     }
-
+    // Determine the index of the last sent message
     int lastIndex = sendMessage.size() - 1;
-    
-    String messageId      = (uniqueID.size() > lastIndex)       ? uniqueID.get(lastIndex)       : "[N/A]";
-    String messageHash    = (hashID.size() > lastIndex)        ? hashID.get(lastIndex)          : "[N/A]";
-    String recipient      = (recipientPhone.size() > lastIndex)? recipientPhone.get(lastIndex)  : "[N/A]";
-    String messageContent = sendMessage.get(lastIndex);
-    
+
     StringBuilder display = new StringBuilder();
     display.append("\n=== RECENTLY SENT MESSAGE ===\n")
-           .append(String.format("Sender: %s\n", this.username))
-           .append("\n------------------------------\n")
+           .append(String.format("Sender: %s\n", this.username)); 
+    String messageId = (uniqueID.size() > lastIndex) ? uniqueID.get(lastIndex) : "[N/A]";
+    String messageHash = (hashID.size() > lastIndex) ? hashID.get(lastIndex) : "[N/A]";
+    String recipient = (recipientPhone.size() > lastIndex) ? recipientPhone.get(lastIndex) : "[N/A]";
+    String messageContent = sendMessage.get(lastIndex);
+
+    display.append("\n------------------------------\n")
            .append(String.format("Message ID: %s\n", messageId))
            .append(String.format("Message Hash: %s\n", messageHash))
            .append(String.format("Recipient Number: %s\n", recipient))
            .append(String.format("Content: %s\n", messageContent));
-    JOptionPane.showMessageDialog(
-        null,
-        display.toString(),
-        "Recent Message Details",
-        JOptionPane.INFORMATION_MESSAGE
-    );
 
-    int nextAction = JOptionPane.showOptionDialog(
+    JOptionPane.showMessageDialog(
+        null,display.toString(), "Recent Message Details", JOptionPane.INFORMATION_MESSAGE );
+    JOptionPane.showMessageDialog(null, display.toString(), "Stored Messages", JOptionPane.INFORMATION_MESSAGE);
+        int nextAction = JOptionPane.showOptionDialog(
         null,
         "What would you like to do next?",
         "Next Action",
@@ -396,16 +388,15 @@ public class messages {
         JOptionPane.QUESTION_MESSAGE,
         null,
         new String[]{"Return to Main", "Exit"},
-        "Return to Main"
-    );
-
-    if (nextAction == 1) {
+        "Send Another Message"
+        );
+        if (nextAction == 1) {
         System.exit(0);
-        return "Exit";  
-    }
-
-    return message(); 
-         
+        } 
+        if (nextAction == 0){
+            return message();
+        }
+    return "Message displayed."; 
     }
     
     public String Messagemanagement () {

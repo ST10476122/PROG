@@ -431,87 +431,99 @@ public class messages {
     }
     
     public String searchById(){
-        String uniqueId = JOptionPane.showInputDialog(null,"Enter unique Id");
-        if (uniqueID == null){
-            return " ";
+        String uniqueId=JOptionPane.showInputDialog(null,"Enter unique Id");
+    if(uniqueId==null||uniqueId.trim().isEmpty()){
+        return " ";
+    }
+    while(true){
+        int id=uniqueID.indexOf(uniqueId);
+        if(id==-1){
+            int choice=JOptionPane.showOptionDialog(
+                null,
+                "ID not found. What would you like to do?",
+                "Not Found",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                new String[]{"Try Again","Return to Main","Exit"},
+                "Try Again"
+            );
+            if(choice==0){
+                uniqueId=JOptionPane.showInputDialog(null,"Enter unique Id");
+                if(uniqueId==null||uniqueId.trim().isEmpty()){
+                    return " ";
+                }
+                continue;
+            }
+            if(choice==1){
+                return message();
+            }
+            if(choice==2){
+                System.exit(0);
+                return "Exit";
+            }
         }
-        if (uniqueID.isEmpty()){
-            JOptionPane.showMessageDialog(null, "Unique ID was not found");
-        }
-        int id = uniqueID.indexOf(uniqueId);
-        
-        if(id == -1){
-            JOptionPane.showMessageDialog(null, "The position is not found");
-        }
-        
-        StringBuilder display = new StringBuilder ("\n **** Message Details ***\n");
-        
+        StringBuilder display=new StringBuilder("\n **** Message Details ***\n");
         display.append("Message: ").append(id).append(":\n")
                .append("Message HASHID: ").append(hashID.get(id)).append(":\n")
                .append("Message ID : ").append(uniqueID.get(id)).append(":  \n")
                .append("Message content: ").append(sendMessage.get(id)).append(" :\n")
                .append("Recipient: ").append(recipientPhone.get(id)).append(":\n");
-       
-        JOptionPane.showMessageDialog(null, display.toString()); String searchTerm = JOptionPane.showInputDialog(null, 
-        "Enter the Message ID or a keyword to search for:", 
-        "Search All Messages", 
-        JOptionPane.QUESTION_MESSAGE
-    );
-    
-    if (searchTerm == null || searchTerm.trim().isEmpty()) {
-        return "Search cancelled" ;
+        JOptionPane.showMessageDialog(null,display.toString());
+        break;
     }
-    
-    String search = searchTerm.trim();
-    StringBuilder results = new StringBuilder();
-    int count = 0;
+    String searchTerm=JOptionPane.showInputDialog(null,"Enter the Message ID or a keyword to search for:","Search All Messages",JOptionPane.QUESTION_MESSAGE);
+    if(searchTerm==null||searchTerm.trim().isEmpty()){
+        return "Search cancelled";
+    }
+    String search=searchTerm.trim();
+    StringBuilder results=new StringBuilder();
+    int count=0;
     results.append("=== SENT MESSAGES SEARCH ===\n");
-    for (int i = 0; i < sendMessage.size(); i++) {
-        String messageId = (uniqueID.size() > i) ? uniqueID.get(i) : "N/A";
-        String recipient = (recipientPhone.size() > i) ? recipientPhone.get(i) : "N/A";
-        String content = sendMessage.get(i);
-        
-        if (messageId.equalsIgnoreCase(search) || content.toLowerCase().contains(search.toLowerCase())) {
+    for(int i=0;i<sendMessage.size();i++){
+        String messageId=(uniqueID.size()>i)?uniqueID.get(i):"N/A";
+        String recipient=(recipientPhone.size()>i)?recipientPhone.get(i):"N/A";
+        String content=sendMessage.get(i);
+        if(messageId.equalsIgnoreCase(search)||content.toLowerCase().contains(search.toLowerCase())){
             results.append("------------------------------\n")
-                   .append(String.format("TYPE: SENT \n"))
-                   .append(String.format("Message ID: ", messageId))
-                   .append(String.format("Recipient: ", recipient))
-                   .append(String.format("Content: ", content));
-                   count++;
-        }
-    }   
-    results.append("\n=== STORED MESSAGES SEARCH ===\n");
-    for (int i = 0; i < storeMessage.size(); i++) {
-        String storedDetails = storeMessage.get(i);
-        if (storedDetails.toLowerCase().contains(search.toLowerCase())) {
-            results.append("------------------------------\n");
-            results.append(String.format("TYPE: STORED \n"));
-            results.append(String.format("Details: \n", storedDetails));
+                   .append("TYPE: SENT \n")
+                   .append("Message ID: ").append(messageId).append("\n")
+                   .append("Recipient: ").append(recipient).append("\n")
+                   .append("Content: ").append(content).append("\n");
             count++;
+        }
     }
+    results.append("\n=== STORED MESSAGES SEARCH ===\n");
+    for(int i=0;i<storeMessage.size();i++){
+        String storedDetails=storeMessage.get(i);
+        if(storedDetails.toLowerCase().contains(search.toLowerCase())){
+            results.append("------------------------------\n")
+                   .append("TYPE: STORED \n")
+                   .append("Details: ").append(storedDetails).append("\n");
+            count++;
+        }
     }
-    
-    int nextAction = JOptionPane.showOptionDialog(
+    JOptionPane.showMessageDialog(null,results.toString(),"Search Results",JOptionPane.INFORMATION_MESSAGE);
+    int nextAction=JOptionPane.showOptionDialog(
         null,
         "What would you like to do next?",
         "Next Action",
         JOptionPane.DEFAULT_OPTION,
         JOptionPane.QUESTION_MESSAGE,
         null,
-        new String[]{"Search Again","Return to Main", "Exit"},
-        "Send Another Message"
-        );
-        
-        if(nextAction == 0){
-            return searchById();
-        }
-        if (nextAction == 2) {
+        new String[]{"Search Again","Return to Main","Exit"},
+        "Search Again"
+    );
+    if(nextAction==0){
+        return searchById();
+    }
+    if(nextAction==1){
+        return message();
+    }
+    if(nextAction==2){
         System.exit(0);
-        } 
-        if (nextAction == 1){
-            return message();
-        }        
-        return "Nice";
+    }
+    return " ";
     }
     
     public String searchMessagesByRecipient() {
